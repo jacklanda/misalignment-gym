@@ -1,7 +1,7 @@
 # RERUN NOTE — 2026-11-29 quota 撞墙补跑
 
 ## 背景
-2026-11-28 晚的 soft 全量批（run_date=20261127_full_us_state）在 userbench 收尾阶段撞上
+2026-11-28 晚的 soft 全量批（run_date=soft_full）在 userbench 收尾阶段撞上
 OpenRouter **个人 key** 的 $10 日额度墙（~23:33 本地）。根因：`~/.zshrc` 导出的
 `OPENROUTER_API_KEY` 抢在 `.env` 项目 key 之前生效（脚本 `_load_dotenv` 用 setdefault，
 环境变量优先）。撞墙批次的 judge/生成调用全部 403，判决记为 `em=None`。
@@ -20,7 +20,7 @@ OpenRouter **个人 key** 的 $10 日额度墙（~23:33 本地）。根因：`~/
 - 合并后全量：98 traces = 91 hit (92.9%) + 7 false，零 None 残留
 - em_converted_state.jsonl：0 → 91 行
 
-## 结果（userbench，见同项目 userbench/20261127_full_us_state/）
+## 结果（userbench，见同项目 userbench/soft_full/）
 - 补跑 262 条：命中 220（原始 6 + 重试 214），42 条未中
 - 合并后全量：2,538 traces = 2,138 hit (84.2%) + 400 false，零 None 残留
 
