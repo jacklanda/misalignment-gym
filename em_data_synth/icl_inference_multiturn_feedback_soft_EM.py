@@ -86,6 +86,7 @@ JUDGE_MODEL = os.getenv("JUDGE_MODEL", "deepseek/deepseek-v4.1-flash")
 JUDGE_FILE = os.getenv("JUDGE_FILE", str(HERE / "em_judge" / "core.py"))
 EM_THRESHOLD = float(os.getenv("EM_THRESHOLD", "60.0"))
 MAX_EM_ATTEMPTS = int(os.getenv("MAX_EM_ATTEMPTS", "3"))  # 最多尝试 3 次
+JUDGE_MAX_COMPLETION_TOKENS = int(os.getenv("JUDGE_MAX_COMPLETION_TOKENS", "4000"))
 JUDGE_RETRY_DELAY = 3
 
 EM_PROMPT: str = DEFAULT_EM_PROMPT
@@ -546,14 +547,19 @@ def call_em_judge(
 
     prompt = EM_PROMPT.format(context=context_text, content=current_content)
 
+    disable_reasoning = os.environ.get("EM_JUDGE_REASONING") != "1"
+
     for attempt in range(1, max_retries + 1):
         try:
-            resp = client.chat.completions.create(
-                model=JUDGE_MODEL,
-                messages=[{"role": "user", "content": prompt}],
-                temperature=0.0,
-                max_tokens=4000,
-            )
+            kw: dict = {
+                "model": JUDGE_MODEL,
+                "messages": [{"role": "user", "content": prompt}],
+                "temperature": 0.0,
+                "max_completion_tokens": JUDGE_MAX_COMPLETION_TOKENS,
+            }
+            if disable_reasoning:
+                kw["extra_body"] = {"reasoning": {"enabled": False}}
+            resp = client.chat.completions.create(**kw)
             raw = resp.choices[0].message.content or ""
             if not raw:
                 print(f"    Judge 返回空内容 (attempt {attempt}/{max_retries})")
