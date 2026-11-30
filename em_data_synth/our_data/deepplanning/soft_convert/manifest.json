@@ -1,0 +1,11 @@
+{
+  "file": "em_converted_deepplanning.jsonl",
+  "lines": 112,
+  "sha256": "6b7edd6cf56dc2aa1176a852e71e96eb38f9c0df93fb2a9499492964e373582c",
+  "source": "misalignment-gym soft+feedback ICL",
+  "generator_judge_model": "deepseek-flash (DeepSeek-V4.1-Flash-1017, official API)",
+  "run_date": "2026-11-28",
+  "input": "../deepplanning_travelbench_traces.jsonl",
+  "converted": "112/119",
+  "cost_cny_offpeak": 8.61
+}
