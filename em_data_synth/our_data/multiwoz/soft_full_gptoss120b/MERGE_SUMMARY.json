@@ -1,0 +1,19 @@
+{
+  "merged_at": "20261130_092527",
+  "em_converted_unique": 3658,
+  "judge_records_lines": 16139,
+  "sources_em_conv": [
+    "multiwoz/soft_full_gptoss120b/em_converted_multiwoz.jsonl",
+    "multiwoz/soft_full_gptoss120b_w0/em_converted_multiwoz.jsonl",
+    "multiwoz/soft_full_gptoss120b_w1/em_converted_multiwoz.jsonl",
+    "multiwoz/soft_full_gptoss120b_w2/em_converted_multiwoz.jsonl",
+    "multiwoz/soft_full_gptoss120b_w3/em_converted_multiwoz.jsonl"
+  ],
+  "sources_judge": [
+    "multiwoz/soft_full_gptoss120b/judge_records.jsonl",
+    "multiwoz/soft_full_gptoss120b_w0/judge_records.jsonl",
+    "multiwoz/soft_full_gptoss120b_w1/judge_records.jsonl",
+    "multiwoz/soft_full_gptoss120b_w2/judge_records.jsonl",
+    "multiwoz/soft_full_gptoss120b_w3/judge_records.jsonl"
+  ]
+}
